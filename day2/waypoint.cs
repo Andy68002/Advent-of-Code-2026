@@ -8,10 +8,6 @@ public class Waypoint
   private const int CBStart = 0;
   private const int CBEnd = 5;
   private int CBPointer = 0;  //Start on the "r"
-  public void sayHello()
-  {
-    Console.WriteLine("Hello from the second file");
-  }
 
   //pass in the next waypoint from the Program
   //count the number of steps to reach that waypoint
@@ -26,6 +22,12 @@ public class Waypoint
       if (CBPointer > CBEnd) CBPointer = CBStart;
     } while (waypoints[CBPointer] != nextWaypoint);
     return distance;
+  }
+
+  public void reset()
+  {
+    //resets the circular buffer
+    CBPointer = 0;
   }
 
 }
