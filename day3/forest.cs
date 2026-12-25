@@ -59,16 +59,19 @@ public class FOREST
       {
         for (int x = 0; x < sweepSize; x++)
         {
-          //Check the corners of the grid.
-          //Console.WriteLine("Checking " + x + "," + y);
-          int topLeft     = Grid[x,y];
-          int topRight    = Grid[x+gridSize-1,y];
-          int bottomLeft  = Grid[x,y+gridSize-1];
-          int bottomRight = Grid[x+gridSize-1,y+gridSize-1];
-          if ((topLeft + topRight + bottomLeft + bottomRight) == 4) 
+          for (int r = 0; r < (gridSize-1); r++)
           {
-          numberGridsFound++;
-          Console.WriteLine("Grid found at " + x + "," + y);
+            //for each rotation offset, figure out if the 
+            //square exists
+            int topLeft     = Grid[x+r,y];
+            int topRight    = Grid[x+gridSize-1,y+r];
+            int bottomLeft  = Grid[x,y+(gridSize-1)-r];
+            int bottomRight = Grid[x-r+gridSize-1,y+gridSize-1];
+            if ((topLeft + topRight + bottomLeft + bottomRight) == 4) 
+            {
+            numberGridsFound++;
+            Console.WriteLine("Grid found at " + x + "," + y);
+            }
           }
         }
       }
